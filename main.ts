@@ -1,3 +1,3 @@
-$=require('fs')
-i=$.readdirSync('/input')[0]
-$.writeFileSync('/output/'+i.replace('in','out'),$.readFileSync('/input/'+i,'utf8').replace(/\d+\n/,'').replace(/(.)\1*/g,$=>$.length+$[0]))
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+  const file = '/input/' + readdirSync('/input');
+      writeFileSync(file.split('in').join('out'), readFileSync(file, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, b => b.length + b[0]))
